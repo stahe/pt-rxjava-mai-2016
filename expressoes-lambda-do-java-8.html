@@ -1,0 +1,1439 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introdução ao RxJava. Aplicações em ambientes Swing e Android">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pt-rxjava-mai-2016/expressoes-lambda-do-java-8.html">
+      
+      
+        <link rel="prev" href="assinaturas-de-classes-e-metodos-genericos.html">
+      
+      
+        <link rel="next" href="o-tipo-streamt-no-java-8.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>4. Expressões Lambda do Java 8 - Introdução ao RxJava. Aplicações em ambientes Swing e Android</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introdução ao RxJava. Aplicações em ambientes Swing e Android";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-expressoes-lambda-do-java-8" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introdução ao RxJava. Aplicações em ambientes Swing e Android" class="md-header__button md-logo" aria-label="Introdução ao RxJava. Aplicações em ambientes Swing e Android" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introdução ao RxJava. Aplicações em ambientes Swing e Android
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. Expressões Lambda do Java 8
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Mudar para modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Mudar para modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pt-rxjava-mai-2016" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introdução ao RxJava. Aplicações em ambientes Swing e Android" class="md-nav__button md-logo" aria-label="Introdução ao RxJava. Aplicações em ambientes Swing e Android" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introdução ao RxJava. Aplicações em ambientes Swing e Android
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pt-rxjava-mai-2016" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bem-vindos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introducao.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="um-exemplo-introdutorio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Um exemplo introdutório
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assinaturas-de-classes-e-metodos-genericos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Assinaturas de classes e métodos genéricos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Expressões Lambda do Java 8
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="expressoes-lambda-do-java-8.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Expressões Lambda do Java 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-exemplo-01-interfaces-funcionais-e-lambdas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Exemplo-01 - Interfaces funcionais e lambdas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-exemplo-02-a-interface-funcional-predicatet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Exemplo-02 - A interface funcional Predicate&lt;T&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-exemplo-03-a-interface-funcional-funcaotr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Exemplo-03 - A Interface Funcional Função&lt;T,R&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-exemplo-04-a-interface-funcional-consumert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Exemplo-04 - A interface funcional Consumer&lt;T&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-exemplo-05-a-interface-funcional-biconsumertu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Exemplo-05 - A interface funcional BiConsumer&lt;T,U&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-exemplo-06-a-interface-funcional-bifunctiontur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6. Exemplo-06 - A interface funcional BiFunction&lt;T,U,R&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-exemplo-07-a-interface-funcional-suppliert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7. Exemplo-07 - A interface funcional Supplier&lt;T&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="o-tipo-streamt-no-java-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. O tipo Stream<T> no Java 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="as-interfaces-funcionais-da-biblioteca-rxjava.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. As interfaces funcionais da biblioteca RxJava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="a-biblioteca-rxjava.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. A biblioteca RxJava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-no-ambiente-swing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. RxJava no ambiente Swing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-no-ambiente-android.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. RxJava no ambiente Android
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anexos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Anexos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading2073031760159442"></a></p>
+<h1 id="4-expressoes-lambda-do-java-8">4. <span style="color: #365f91">Expressões Lambda do Java 8</span></h1>
+<p><a id="refheading104092374082361"></a></p>
+<h2 id="41-exemplo-01-interfaces-funcionais-e-lambdas">4.1. <span style="color: #4f81bd">Exemplo-01 - Interfaces funcionais e lambdas</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000120000000F5EF8570C9.png" width="201" height="171" style="display:inline-block; margin:4px;width:5.33cm;height:4.533cm;" class="odt-zoomable" data-zoom-src="images/1000000000000120000000F5EF8570C9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>Considere o seguinte código:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Exemple01 {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// anonymous classes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    I1 </span><span style="color:#6a3e3e">ia1</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> I1() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doSomething() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;ia1.doSomething&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    I2 </span><span style="color:#6a3e3e">ia2</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> I2() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> String getSomething(</span><span style="font-weight:bold;color:#7f0055">double</span><span style="color:#000000"> </span><span style="color:#6a3e3e">value</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;ia2.getSomething(%s)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">value</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// lambdas</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    I1 </span><span style="color:#6a3e3e">ib1</span><span style="color:#000000"> = () -&gt; System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;ib1.lambda&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    I2 </span><span style="color:#6a3e3e">ib2</span><span style="color:#000000"> = (</span><span style="color:#6a3e3e">value</span><span style="color:#000000">) -&gt; String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;ib2.lambda(%s)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">value</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    I1 </span><span style="color:#6a3e3e">ib3</span><span style="color:#000000"> = () -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;ib3.lambda&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    I2 </span><span style="color:#6a3e3e">ib4</span><span style="color:#000000"> = (</span><span style="font-weight:bold;color:#7f0055">double</span><span style="color:#000000"> </span><span style="color:#6a3e3e">value</span><span style="color:#000000">) -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;ib4.lambda(%s)&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">value</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// app</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#6a3e3e">ia1</span><span style="color:#000000">.doSomething();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">ia2</span><span style="color:#000000">.getSomething(4.3));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#6a3e3e">ib1</span><span style="color:#000000">.doSomething();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">ib2</span><span style="color:#000000">.getSomething(5.8));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#6a3e3e">ib3</span><span style="color:#000000">.doSomething();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">ib4</span><span style="color:#000000">.getSomething(10.1));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">@FunctionalInterface</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">interface</span><span style="color:#000000"> I1 {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doSomething();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">@FunctionalInterface</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">interface</span><span style="color:#000000"> I2 {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  String getSomething(</span><span style="font-weight:bold;color:#7f0055">double</span><span style="color:#000000"> </span><span style="color:#6a3e3e">value</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>linhas 41–44: definem uma interface funcional I1. Uma interface funcional é uma interface com apenas um método. Não depende da presença da anotação [@FunctionalInterface] na linha 41, que é opcional;
+  </li>
+  <li>linhas 46–49: uma segunda interface funcional I2;
+  </li>
+  <li>linhas 6–19: as interfaces I1 e I2 são implementadas utilizando classes anónimas, a solução mais comum antes da introdução das funções lambda;
+  </li>
+  <li>linhas 21–29: as interfaces I1 e I2 são implementadas utilizando funções lambda;
+  </li>
+  <li>linhas 7–12: implementação da interface I1 com uma classe anónima. A sintaxe para implementar uma interface I com uma classe anónima é a seguinte:
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>I i=new I(){
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    @Override
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    public T1 m1(...){
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>...
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    }
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    public T2 m2(...){
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>...
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    }
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>}
+</code></pre></div>
+<p>onde m1, m2, ... são os métodos definidos pela interface I.</p>
+<ul>
+  <li>linhas 14–19: implementação da interface I2 com uma classe anónima;
+  </li>
+  <li>linha 22: implementação da interface I1 com uma função lambda. Aqui, tiramos partido do facto de a interface funcional ter apenas um método. A função lambda implementa então este único método M. A sua sintaxe é a seguinte:
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(T1 param1, T2 param2, ...) -&gt; {implémentation de la méthode M ;}
+</code></pre></div>
+<p>Os tipos T1, T2, Tn podem ser omitidos se o compilador os conseguir inferir a partir do contexto (inferência de tipos).</p>
+<ul>
+  <li>linha 22: implementação do método [I1.doSomething] com assinatura:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doSomething();</span></span></span>
+</code></pre></div>
+
+<p>[doSomething] é um método que não tem parâmetros e não retorna nenhum resultado. A sua implementação lambda pode ser escrita como na linha 22 ou como nas linhas 24–26, ou seja, podem ser colocadas chaves à volta do código da função lambda. Se este código contiver apenas uma única instrução, como aqui, estas chaves podem ser omitidas;</p>
+<ul>
+  <li>Linha 23: Implementação do método [I1.getSomething] com a seguinte assinatura:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">String getSomething(</span><span style="font-weight:bold;color:#7f0055">double</span><span style="color:#000000"> </span><span style="color:#6a3e3e">value</span><span style="color:#000000">);</span></span></span>
+</code></pre></div>
+
+<p>[getSomething] recebe um parâmetro do tipo [double] e devolve um resultado do tipo [String]. A sua implementação lambda pode ser a da linha 23 ou a das linhas 27–29. Na implementação da linha 23:</p>
+<ul>
+  <li>o tipo do parâmetro [value] é omitido. Será então utilizado o tipo [double] encontrado na assinatura de [getSomething];
+  </li>
+  <li>o código lambda não está entre parênteses. O resultado do lambda é, então, o valor da única expressão nesse código, aqui: <span style="color: #000000">String.</span><i><span style="color: #000000">format</span></i><span style="color: #000000">(</span><span style="color: #2a00ff">&quot;ib2.lambda(%s)&quot;</span><span style="color: #000000">, </span><span style="color: #6a3e3e">value</span><span style="color: #000000">);</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Na implementação das linhas 27–29:</span></p>
+<ul>
+  <li><span style="color: #000000">o tipo do parâmetro [value] é explicitamente declarado;</span>
+  </li>
+  <li><span style="color: #000000">usamos um [return] para devolver o resultado da lambda. Neste caso, devem ser utilizadas chaves;</span>
+  </li>
+  <li><span style="color: #000000">Linhas 32–37: chamamos as várias funções anónimas e lambdas;</span>
+  </li>
+</ul>
+
+<p>O resultado obtido é o seguinte:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span>
+<span class="normal"><a href="#__codelineno-2-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>ia1.doSomething
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>ia2.getSomething(4.3)
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>ib1.lambda
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>ib2.lambda(5.8)
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>ib3.lambda
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>ib4.lambda(10.1)
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading84562127124322"></a></p>
+<h2 id="42-exemplo-02-a-interface-funcional-predicatet">4.2. <span style="color: #4f81bd">Exemplo-02 - A interface funcional Predicate&lt;T&gt;</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE0000014851D8D378.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000014851D8D378.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>Na maioria das vezes, lidamos com interfaces funcionais de bibliotecas, em vez de interfaces funcionais que nós próprios definimos. Aqui, estamos interessados na interface funcional [Predicate] definida no pacote [java.util.function], que contém a maioria das interfaces funcionais do Java 8. Está definida da seguinte forma:</p>
+<p><img src="images/10000000000004EA0000022D5A002C6D.png" width="670" height="297" style="width:17.729cm;height:7.849cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004EA0000022D5A002C6D.png" /></p>
+<p>Mencionámos que uma interface funcional tem apenas um método. Aqui, no entanto, existem quatro. Outra inovação introduzida pelo Java 8 foi o conceito de <strong>método padrão numa interface</strong>, marcado pela palavra-chave [default]. Aqui temos três métodos desse tipo. Estes métodos têm a particularidade de possuírem uma implementação padrão. Não há, portanto, qualquer exigência de que uma classe que implemente uma interface com métodos padrão os implemente. Assim, uma classe que pretenda implementar a interface [Predicate] tem apenas um método que deve implementar: o método [test]. A interface [Predicate] é, portanto, de facto, uma interface funcional. Podemos assim dizer que uma interface funcional é uma interface cuja implementação contém apenas um método obrigatório. Se tiver mais do que um método, os outros devem ter a palavra-chave [default].</p>
+<p>O método [Predicate&lt;T&gt;.test] recebe um parâmetro do tipo T e devolve um booleano. Esta interface é geralmente utilizada para filtrar coleções. Para ilustrar a sua utilização, utilizaremos os seguintes dados:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.data;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> com.fasterxml.jackson.core.JsonProcessingException;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> com.fasterxml.jackson.databind.ObjectMapper;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Personne {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">enum</span><span style="color:#000000"> Sexe {</span><span style="font-weight:bold;font-style:italic;color:#0000c0">HOMME</span><span style="color:#000000">,</span><span style="font-weight:bold;font-style:italic;color:#0000c0">FEMME</span><span style="color:#000000">};</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// data</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">nom</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#0000c0">age</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">double</span><span style="color:#000000"> </span><span style="color:#0000c0">poids</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> Sexe </span><span style="color:#0000c0">sexe</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// manufacturers</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Personne() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Personne(String </span><span style="color:#6a3e3e">nom</span><span style="color:#000000">, Sexe </span><span style="color:#6a3e3e">sexe</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">age</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">double</span><span style="color:#000000"> </span><span style="color:#6a3e3e">poids</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">nom</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">nom</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">sexe</span><span style="color:#000000">=</span><span style="color:#6a3e3e">sexe</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">age</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">age</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">poids</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">poids</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// getters and setters</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// toString</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> String toString(){</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ObjectMapper().writeValueAsString(</span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (JsonProcessingException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">e</span><span style="color:#000000">.getMessage();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>linhas 32–38: o método [toString] devolve a cadeia JSON da pessoa;
+  </li>
+</ul>
+
+<p>A classe [People] define uma lista de 3 pessoas:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.data;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> com.fasterxml.jackson.core.JsonProcessingException;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> com.fasterxml.jackson.databind.ObjectMapper;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.Arrays;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.List;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Personnes {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> List&lt;Personne&gt; </span><span style="font-style:italic;color:#0000c0">personnes</span><span style="color:#000000"> = Arrays.</span><span style="font-style:italic;color:#000000">asList</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Personne(</span><span style="color:#2a00ff">&quot;jean&quot;</span><span style="color:#000000">, Personne.Sexe.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">HOMME</span><span style="color:#000000">, 20, 70),</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Personne(</span><span style="color:#2a00ff">&quot;marie&quot;</span><span style="color:#000000">, Personne.Sexe.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">FEMME</span><span style="color:#000000">, 10, 30), </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Personne(</span><span style="color:#2a00ff">&quot;camille&quot;</span><span style="color:#000000">, Personne.Sexe.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">FEMME</span><span style="color:#000000">, 30, 55));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> List&lt;Personne&gt; get() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="font-style:italic;color:#0000c0">personnes</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> String toString(List&lt;Personne&gt; </span><span style="color:#6a3e3e">liste</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ObjectMapper().writeValueAsString(</span><span style="color:#6a3e3e">liste</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (JsonProcessingException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">e</span><span style="color:#000000">.getMessage();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>linhas 10–11: a lista de 3 pessoas;
+  </li>
+  <li>linhas 13–15: um método estático para recuperar esta lista;
+  </li>
+  <li>linhas 17–23: um método estático para obter a cadeia JSON de uma lista de pessoas passada como parâmetro;
+  </li>
+</ul>
+
+<p>Estes dados serão utilizados pelo código seguinte:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.ArrayList;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.List;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.function.Predicate;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personne;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personnes;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Exemple02 {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// predicate implemented by anonymous class</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    Predicate&lt;Personne&gt; </span><span style="color:#6a3e3e">filterPoids</span><span style="color:#000000">=</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Predicate&lt;Personne&gt;() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">boolean</span><span style="color:#000000"> test(Personne </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.getPoids()&lt;50;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// predicate implemented by a lambda</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    Predicate&lt;Personne&gt; </span><span style="color:#6a3e3e">filterAge</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &lt; 28;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// list of persons</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000"> = Personnes.</span><span style="font-style:italic;color:#000000">get</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// displays</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(Personnes.</span><span style="font-style:italic;color:#000000">toString</span><span style="color:#000000">(</span><span style="font-style:italic;color:#000000">filterPersonnes</span><span style="color:#000000">(</span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">, </span><span style="color:#6a3e3e">filterAge</span><span style="color:#000000">)));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(Personnes.</span><span style="font-style:italic;color:#000000">toString</span><span style="color:#000000">(</span><span style="font-style:italic;color:#000000">filterPersonnes</span><span style="color:#000000">(</span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">, </span><span style="color:#6a3e3e">filterPoids</span><span style="color:#000000">)));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> List&lt;Personne&gt; filterPersonnes(List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">, Predicate&lt;Personne&gt; </span><span style="color:#6a3e3e">filter</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      <span style="color:#000000">// [filter] filters the [people] list</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnesFiltrées</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ArrayList&lt;&gt;();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">if</span><span style="color:#000000"> (</span><span style="color:#6a3e3e">filter</span><span style="color:#000000">.test(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">)) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">personnesFiltrées</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">personnesFiltrées</span><span style="color:#000000">;  }</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>linhas 13–18: implementação da interface Predicate&lt;Person&gt; utilizando uma classe anónima. Trata-se de um filtro baseado no peso da pessoa;
+  </li>
+  <li>linha 20: implementação da interface Predicate&lt;Person&gt; utilizando uma função lambda. Trata-se de um filtro baseado na idade da pessoa. Com base no que foi dito, também poderia ter sido escrito da seguinte forma:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Predicate&lt;Personne&gt; </span><span style="color:#6a3e3e">filterAge</span><span style="color:#000000"> = (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000">) -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> (</span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &lt; 28);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        };</span></span>
+</code></pre></div>
+
+<p>mas a versão na linha 20 é mais concisa. O tipo do parâmetro <em>p</em> é inferido a partir do contexto. Aqui, estamos a construir um tipo [Predicate&lt;Person&gt;]. O método implementado tem então a assinatura [boolean test(Person param)]. Portanto, o tipo implícito de <em>p</em> na linha 20 é o tipo [Person];</p>
+<ul>
+  <li>linha 22: recuperamos uma lista predefinida de pessoas;
+  </li>
+  <li>linha 24: filtramo-las por idade;
+  </li>
+  <li>linha 25: filtramo-las por peso. Em ambos os casos, exibimos a cadeia JSON da lista filtrada;
+  </li>
+  <li>linhas 28–37: um método estático que 
+    <ul>
+      <li>recebe como parâmetros: uma lista de pessoas a filtrar e o filtro. O filtro é uma <i>instância da interface</i> [Predicate&lt;Person&gt;]. Por conveniência, referimo-nos aqui e noutras partes do documento a <i>uma instância de uma interface </i>I como uma instância de uma classe C que implementa I;
+      </li>
+      <li>retorna a lista filtrada como resultado;
+      </li>
+    </ul>
+  </li>
+  <li>linha 32: utilizamos o método [test] da interface [Predicate]. Dependendo do filtro passado ao método, o método [test] será:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.getPoids()&lt;50;</span></span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">ou</span></p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge() &lt; 28</span></span></span>
+</code></pre></div>
+
+<p>A execução da classe [Exemple02] produz o seguinte resultado:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>[{&quot;nom&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;poids&quot;:70.0,&quot;sexe&quot;:&quot;HOMME&quot;},{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;}]
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>[{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;}]
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading85472127124322"></a></p>
+<h2 id="43-exemplo-03-a-interface-funcional-funcaotr">4.3. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">Exemplo-03 - A Interface Funcional Função&lt;T,R&gt;</span></strong></span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE0000014897894DC2.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE0000014897894DC2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>A interface funcional <strong>Function&lt;T,R&gt;</strong> é definida da seguinte forma:</p>
+<p><img src="images/10000000000003B7000001D84B7870AE.png" width="570" height="283" style="width:15.09cm;height:7.489cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003B7000001D84B7870AE.png" /></p>
+<p>O único método da interface tem a assinatura <strong>R apply(T t)</strong>. É geralmente utilizado para criar um novo tipo Collection&lt;R&gt; a partir de um tipo Collection&lt;T&gt;. Para ilustrar esta interface, utilizaremos o seguinte código:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> com.fasterxml.jackson.core.JsonProcessingException;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> com.fasterxml.jackson.databind.ObjectMapper;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personne;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personnes;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.ArrayList;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.List;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.function.Function;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Exemple03 {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) </span><span style="font-weight:bold;color:#7f0055">throws</span><span style="color:#000000"> JsonProcessingException {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// implementation with anonymous class</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    Function&lt;Personne, String&gt; </span><span style="color:#6a3e3e">mapToName</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Function&lt;Personne, String&gt;() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> String apply(Personne </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.getNom();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// implementation with lambda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    Function&lt;Personne, Integer&gt; </span><span style="color:#6a3e3e">mapToAge</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getAge();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// list of persons</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000"> = Personnes.</span><span style="font-style:italic;color:#000000">get</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// jSON</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    ObjectMapper </span><span style="color:#6a3e3e">jsonMapper</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ObjectMapper();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// displays</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="font-style:italic;color:#000000">mapPersonnes</span><span style="color:#000000">(</span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">, </span><span style="color:#6a3e3e">mapToName</span><span style="color:#000000">)));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="font-style:italic;color:#000000">mapPersonnes</span><span style="color:#000000">(</span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">, </span><span style="color:#6a3e3e">mapToAge</span><span style="color:#000000">)));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// transformation List&lt;Person&gt; --&gt; List&lt;T&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> &lt;T&gt; List&lt;T&gt; mapPersonnes(List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">, Function&lt;Personne, T&gt; </span><span style="color:#6a3e3e">mapper</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    List&lt;T&gt; </span><span style="color:#6a3e3e">maps</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ArrayList&lt;&gt;();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#6a3e3e">maps</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">mapper</span><span style="color:#000000">.apply(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maps</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>linhas 15–20: implementamos a interface [<span style="color: #000000">Function&lt;Person, String&gt;</span>] com uma classe anónima que realiza a transformação de Pessoa → String;
+  </li>
+  <li>linha 22: implementamos a interface [<span style="color: #000000">Function&lt;Person, Integer&gt;</span>] com uma função lambda que realiza a transformação de Person para Integer;
+  </li>
+  <li>Linhas 33–39: um método estático que 
+    <ul>
+      <li>recebe dois parâmetros: o primeiro, do tipo <i>List&lt;Person&gt;, </i>é uma lista de pessoas a serem transformadas. O segundo, do tipo <i><span style="color: #000000">Function&lt;Person, T&gt;, </span></i><span style="color: #000000">é uma função que recebe cada pessoa da lista e cria um objeto do tipo T;</span>
+      </li>
+      <li><span style="color: #000000">retorna uma </span><i><span style="color: #000000">List&lt;T&gt; </span></i><span style="color: #000000">onde cada elemento resulta da transformação de </span><i><span style="color: #000000">Pessoa para T</span></i><span style="color: #000000">;</span>
+      </li>
+    </ul>
+  </li>
+  <li><span style="color: #000000">linhas 35–37: a transformação</span><i><span style="color: #000000"> Pessoa -&gt; T </span></i><span style="color: #000000">é aplicada. Se o segundo parâmetro do método for o objeto [mapToName], é realizada uma transformação Pessoa -&gt; String. Se for o objeto [mapToAge], é realizada uma transformação Pessoa -&gt; Integer;</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">O resultado é o seguinte:</span></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>[&quot;jean&quot;,&quot;marie&quot;,&quot;camille&quot;]
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>[20,10,30]
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading80382127124322"></a></p>
+<h2 id="44-exemplo-04-a-interface-funcional-consumert">4.4. <span style="color: #4f81bd">Exemplo-04 - A interface funcional Consumer&lt;T&gt;</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE000001489B153430.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE000001489B153430.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>A interface funcional Consumer<strong>&lt;T&gt;</strong> é definida da seguinte forma:</p>
+<p><img src="images/1000000000000345000001B121E22A8B.png" width="502" height="260" style="width:13.28cm;height:6.87cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000345000001B121E22A8B.png" /></p>
+<p><span style="color: #000000">O único método da interface tem a assinatura: </span><strong><span style="color: #000000">void accept(T t)</span></strong><span style="color: #000000">. Este método processa (consome) o seu parâmetro e não devolve qualquer resultado. Para ilustrar isto, utilizaremos o seguinte código:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.List;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.function.Consumer;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personne;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personnes;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Exemple04 {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// list of persons</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000"> = Personnes.</span><span style="font-style:italic;color:#000000">get</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// anonymous implementation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Consumer&lt;Personne&gt; </span><span style="color:#6a3e3e">consumerAge</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Consumer&lt;Personne&gt;() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> accept(Personne </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot; age de %s = %s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.getNom(), </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.getAge());</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// immplémentaton lambda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Consumer&lt;Personne&gt; </span><span style="color:#6a3e3e">consumerPoids</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> -&gt; System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot; poids de %s = %s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getNom(), </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getPoids());        </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// displays</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">consumerAge</span><span style="color:#000000">.accept(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;--------&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">consumerPoids</span><span style="color:#000000">.accept(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">linhas 14–19: a interface [Consumer&lt;Person&gt;] é implementada por uma classe anónima cujo método [accept] exibe o nome e a idade da pessoa;</span>
+  </li>
+  <li><span style="color: #000000">linha 21: a interface [Consumer&lt;Person&gt;] é implementada por uma função lambda cujo método implícito [accept] exibe o nome e o peso da pessoa;</span>
+  </li>
+  <li><span style="color: #000000">linhas 23–25: a lista de pessoas é consumida pela implementação [consumerAge];</span>
+  </li>
+  <li><span style="color: #000000">linhas 27–29: a lista de pessoas é consumida pela implementação [consumerWeight];</span>
+  </li>
+</ul>
+
+<p>Os resultados são os seguintes:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span>
+<span class="normal"><a href="#__codelineno-5-5">5</a></span>
+<span class="normal"><a href="#__codelineno-5-6">6</a></span>
+<span class="normal"><a href="#__codelineno-5-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a> age de jean = 20
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a> age de marie = 10
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a> age de camille = 30
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>--------
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a> poids de jean = 70.0
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a> poids de marie = 30.0
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a>poids de camille = 55.0
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading104094374082361"></a></p>
+<h2 id="45-exemplo-05-a-interface-funcional-biconsumertu">4.5. <span style="color: #4f81bd"><strong>Exemplo-05 - A interface funcional BiConsumer&lt;T,U&gt;</strong></span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE00000148D51CDA34.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE00000148D51CDA34.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>A interface funcional BiConsumer<strong>&lt;T,U&gt;</strong> é definida da seguinte forma:</p>
+<p><img src="images/100000000000036D000001DB287170C6.png" width="526" height="285" style="width:13.921cm;height:7.541cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000036D000001DB287170C6.png" /></p>
+<p><span style="color: #000000">O único método da interface tem a assinatura: </span><strong><span style="color: #000000">void accept(T t, U u)</span></strong><span style="color: #000000">. Ele consome o tipo T com a informação adicional U u. Iremos ilustrar a sua utilização com o seguinte código:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personne;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personnes;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.List;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.function.BiConsumer;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Exemple05 {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// list of persons</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000"> = Personnes.</span><span style="font-style:italic;color:#000000">get</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// anonymous implementation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    BiConsumer&lt;Personne, Integer&gt; </span><span style="color:#6a3e3e">biconsumerAge</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> BiConsumer&lt;Personne, Integer&gt;() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> accept(Personne </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">, Integer </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.setAge(</span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.getAge() + </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;age de %s = %s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.getNom(), </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.getAge());</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// lambda implementation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    BiConsumer&lt;Personne, Integer&gt; </span><span style="color:#6a3e3e">biconsumerPoids</span><span style="color:#000000"> = (</span><span style="color:#6a3e3e">p</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000">) -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.setPoids(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getPoids() + </span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;poids de %s = %s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getNom(), </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getPoids());</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// displays</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#6a3e3e">biconsumerAge</span><span style="color:#000000">.accept(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">, 100);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;--------&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#6a3e3e">biconsumerPoids</span><span style="color:#000000">.accept(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">, 200);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">linhas 14–20: implementação da interface</span><i><span style="color: #000000"> BiConsumer&lt;T,U&gt; </span></i><span style="color: #000000">utilizando uma classe anónima. O método [apply] utiliza o seu segundo parâmetro para atualizar a idade da pessoa passada como primeiro parâmetro. Em seguida, apresenta o resultado;</span>
+  </li>
+  <li><span style="color: #000000">linhas 22–25: implementação da interface</span><i><span style="color: #000000"> BiConsumer&lt;T,U&gt; </span></i><span style="color: #000000">utilizando uma função lambda. O método implícito [apply] utiliza o seu segundo parâmetro para atualizar o peso da pessoa passada como primeiro parâmetro. Em seguida, apresenta o resultado;</span>
+  </li>
+  <li><span style="color: #000000">linhas 27–29: a lista de pessoas é consumida utilizando a implementação [biconsumerAge];</span>
+  </li>
+  <li><span style="color: #000000">linhas 31–33: a lista de pessoas é consumida utilizando a implementação [biconsumerWeight];</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Os resultados obtidos são os seguintes:</span></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span>
+<span class="normal"><a href="#__codelineno-6-5">5</a></span>
+<span class="normal"><a href="#__codelineno-6-6">6</a></span>
+<span class="normal"><a href="#__codelineno-6-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>age de jean = 120
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>age de marie = 110
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>age de camille = 130
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>--------
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>poids de jean = 270.0
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>poids de marie = 230.0
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>poids de camille = 255.0
+</code></pre></div></td></tr></table></div>
+<p><a id="refheading104096374082361"></a></p>
+<h2 id="46-exemplo-06-a-interface-funcional-bifunctiontur">4.6. <span style="color: #4f81bd"><strong>Exemplo-06 - A interface funcional BiFunction&lt;T,U,R&gt;</strong></span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FE00000148A6C171A4.png" width="178" height="229" style="display:inline-block; margin:4px;width:4.701cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE00000148A6C171A4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>A interface funcional BiFunction<strong>&lt;T,U,R&gt;</strong> é definida da seguinte forma:</p>
+<p><img src="images/1000000000000353000001E3C32376E9.png" width="511" height="290" style="width:13.51cm;height:7.668cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000353000001E3C32376E9.png" /></p>
+<p><span style="color: #000000">O único método da interface tem a assinatura: </span><strong><span style="color: #000000">R apply(T t, U u)</span></strong><span style="color: #000000">. Este método é semelhante ao método [BiConsumer.apply], mas enquanto este último não devolve um resultado, o método [BiFunction.apply] devolve um resultado. Iremos ilustrar a sua utilização com o seguinte código:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.List;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.function.BiFunction;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personne;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personnes;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Exemple06 {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// list of persons</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        List&lt;Personne&gt; </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000"> = Personnes.</span><span style="font-style:italic;color:#000000">get</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// anonymous implementation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        BiFunction&lt;Personne, Integer, Integer&gt; </span><span style="color:#6a3e3e">biFunctionAge</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> BiFunction&lt;Personne, Integer, Integer&gt;() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Integer apply(Personne </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">, Integer </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">personne</span><span style="color:#000000">.getAge() + </span><span style="color:#6a3e3e">integer</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// lambda implementation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        BiFunction&lt;Personne, Integer, Double&gt; </span><span style="color:#6a3e3e">biFunctionPoids</span><span style="color:#000000"> = (</span><span style="color:#6a3e3e">p</span><span style="color:#000000">, </span><span style="color:#6a3e3e">i</span><span style="color:#000000">) -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getPoids() + </span><span style="color:#6a3e3e">i</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// displays</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;age de %s = %s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getNom(), </span><span style="color:#6a3e3e">biFunctionAge</span><span style="color:#000000">.apply(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">, 100));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;--------&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (Personne </span><span style="color:#6a3e3e">p</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">personnes</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;poids de %s = %s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">p</span><span style="color:#000000">.getNom(), </span><span style="color:#6a3e3e">biFunctionPoids</span><span style="color:#000000">.apply(</span><span style="color:#6a3e3e">p</span><span style="color:#000000">, 200));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">linhas 14–19: A interface</span><i><span style="color: #000000"> BiFunction&lt;Person, Integer, Integer&gt; </span></i><span style="color: #000000">é implementada utilizando uma classe anónima. O seu método [apply] devolve a idade da pessoa passada como primeiro parâmetro, aumentada pelo valor do segundo parâmetro;</span>
+  </li>
+  <li><span style="color: #000000">linhas 21–23: A interface</span><i><span style="color: #000000"> BiFunction&lt;Person, Integer, Double&gt; </span></i><span style="color: #000000">é implementada utilizando uma função lambda. O método [apply] devolve o peso da pessoa passada como primeiro parâmetro, acrescido do valor do segundo parâmetro;</span>
+  </li>
+  <li><span style="color: #000000">linhas 25–27: a implementação [biFunctionAge] é aplicada às pessoas;</span>
+  </li>
+  <li><span style="color: #000000">linhas 29–31: a implementação [biFunctionWeight] é aplicada às pessoas;</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">Os resultados obtidos são os seguintes:</span></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>age de jean = 120
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>age de marie = 110
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>age de camille = 130
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>--------
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>poids de jean = 270.0
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>poids de marie = 230.0
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>poids de camille = 255.0
+</code></pre></div>
+<p><span style="color: #000000">Para além das funções lambda, o Java 8 introduziu o tipo</span><strong><span style="color: #000000"> Stream&lt;T&gt;</span></strong><span style="color: #000000">, que modela um fluxo de elementos do tipo T. Estes elementos podem ser submetidos a transformações sucessivas implementadas por funções lambda. Quando possível, e quando existem vários processadores, estas transformações podem, por vezes, ser realizadas em paralelo.</span></p>
+<p><a id="refheading104098374082361"></a></p>
+<h2 id="47-exemplo-07-a-interface-funcional-suppliert">4.7. <span style="color: #4f81bd">Exemplo-07 - A interface funcional Supplier&lt;T&gt;</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000C7000000CCF508C0D7.png" width="139" height="143" style="display:inline-block; margin:4px;width:3.679cm;height:3.771cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C7000000CCF508C0D7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>A interface funcional Supplier<strong>&lt;T&gt;</strong> é definida da seguinte forma:</p>
+<p><img src="images/10000000000002E500000199CCA8335E.png" width="519" height="286" style="width:13.72cm;height:7.572cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002E500000199CCA8335E.png" /></p>
+<p><span style="color: #000000">O único método da interface tem a assinatura: T </span><strong><span style="color: #000000">get()</span></strong><span style="color: #000000">, cuja função é devolver um objeto do tipo T.</span></p>
+<p><span style="color: #000000">Iremos ilustrar esta interface funcional com o seguinte código:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> dvp.java8.lambdas;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.List;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.Random;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.function.Supplier;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personne;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> dvp.data.Personnes;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Exemple07 {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// anonymous implementation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Supplier&lt;Personne&gt; </span><span style="color:#6a3e3e">supplier</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Supplier&lt;Personne&gt;() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// list of persons</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            List&lt;Personne&gt; </span><span style="color:#0000c0">personnes</span><span style="color:#000000"> = Personnes.</span><span style="font-style:italic;color:#000000">get</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// interface implementation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Personne get() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Random().nextInt(</span><span style="color:#0000c0">personnes</span><span style="color:#000000">.size());</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#0000c0">personnes</span><span style="color:#000000">.get(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        };</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// operation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 0; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt; 5; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">affiche</span><span style="color:#000000">(</span><span style="color:#6a3e3e">supplier</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// person display</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> affiche(Supplier&lt;Personne&gt; </span><span style="color:#6a3e3e">supplier</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">supplier</span><span style="color:#000000">.get());</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li><span style="color: #000000">linhas 13–28: implementação de um tipo</span><i><span style="color: #000000"> Supplier&lt;Person&gt;</span></i><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">linhas 31–33: o método estático [display] espera um parâmetro do tipo </span><i><span style="color: #000000">Supplier&lt;Person&gt;</span></i><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">linhas 25–27: utilização da instância</span><i><span style="color: #000000"> Supplier&lt;Person&gt;</span></i><span style="color: #000000">;</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">São obtidos os seguintes resultados:</span></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>{&quot;nom&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;poids&quot;:55.0,&quot;sexe&quot;:&quot;FEMME&quot;}
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>{&quot;nom&quot;:&quot;marie&quot;,&quot;age&quot;:10,&quot;poids&quot;:30.0,&quot;sexe&quot;:&quot;FEMME&quot;}
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>{&quot;nom&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;poids&quot;:70.0,&quot;sexe&quot;:&quot;HOMME&quot;}
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>{&quot;nom&quot;:&quot;jean&quot;,&quot;age&quot;:20,&quot;poids&quot;:70.0,&quot;sexe&quot;:&quot;HOMME&quot;}
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>{&quot;nom&quot;:&quot;camille&quot;,&quot;age&quot;:30,&quot;poids&quot;:55.0,&quot;sexe&quot;:&quot;FEMME&quot;}
+</code></pre></div></td></tr></table></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Este tutorial escrito por <strong>Serge Tahé</strong> é disponibilizado ao público sob os termos da
+<em>Creative Commons Atribuição – Não comercial –
+Partilha igual 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
