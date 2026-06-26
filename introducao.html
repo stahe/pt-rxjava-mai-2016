@@ -18,7 +18,7 @@
         <link rel="prev" href="index.html">
       
       
-        <link rel="next" href="um-exemplo-introdutorio.html">
+        <link rel="next" href="um-exemplo-de-introducao.html">
       
       
         
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -363,10 +365,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#11-contexto" class="md-nav__link">
+  <a href="#11-contexte" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.1. Contexto
+        1.1. Contexte
       
     </span>
   </a>
@@ -374,10 +376,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-ferramentas-utilizadas" class="md-nav__link">
+  <a href="#12-as-ferramentas-utilizadas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.2. Ferramentas utilizadas
+        1.2. As ferramentas utilizadas
       
     </span>
   </a>
@@ -385,10 +387,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#13-codigo-de-exemplo" class="md-nav__link">
+  <a href="#13-os-codigos-dos-exemplos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.3. Código de exemplo
+        1.3. Os códigos dos exemplos
       
     </span>
   </a>
@@ -410,14 +412,14 @@
   
   
     <li class="md-nav__item">
-      <a href="um-exemplo-introdutorio.html" class="md-nav__link">
+      <a href="um-exemplo-de-introducao.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Um exemplo introdutório
+    2. Um exemplo de introdução
   
 
     
@@ -437,14 +439,14 @@
   
   
     <li class="md-nav__item">
-      <a href="assinaturas-de-classes-e-metodos-genericos.html" class="md-nav__link">
+      <a href="as-assinaturas-das-classes-e-metodos-genericos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Assinaturas de classes e métodos genéricos
+    3. As assinaturas das classes e métodos genéricos
   
 
     
@@ -464,14 +466,14 @@
   
   
     <li class="md-nav__item">
-      <a href="expressoes-lambda-do-java-8.html" class="md-nav__link">
+      <a href="as-funcoes-lambda-do-java-8.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. Expressões Lambda do Java 8
+    4. As funções lambda do Java 8
   
 
     
@@ -491,14 +493,14 @@
   
   
     <li class="md-nav__item">
-      <a href="o-tipo-streamt-no-java-8.html" class="md-nav__link">
+      <a href="o-tipo-streamt-do-java-8.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. O tipo Stream<T> no Java 8
+    5. O tipo Stream<T> do Java 8
   
 
     
@@ -663,111 +665,112 @@
 
 
 
-<p><a id="refheading261305838046689"></a></p>
+<p><span id="refheading261305838046689" name="refheading261305838046689" class="odt-bookmark-anchor"></span></p>
 <h1 id="1-introducao">1. <span style="color: #365f91">Introdução</span></h1>
-<p>O PDF do documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAyixo8EFItTpevKUCpmsuhAcHnQzQ8CmGo3dgUw0tTDBE?e=b50ZgX">AQUI</a>|.</p>
-<p>Os exemplos no documento estão disponíveis |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQCzhOKO_98JQ5VW_KyrRMwYAUMDMU_QPuxkryqM7Ede96o?e=wUkdnT">AQUI</a>|.</p>
-<p><a id="refheading1051242082896917"></a></p>
-<h2 id="11-contexto">1.1. <span style="color: #4f81bd">Contexto</span></h2>
-<p>Este documento não se destina a principiantes, mas sim a utilizadores com sólida experiência em Java. Utiliza as seguintes fontes:</p>
+<p>O PDF do documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAyixo8EFItTpevKUCpmsuhAcHnQzQ8CmGo3dgUw0tTDBE?e=yQg6NR">AQUI</a>|.</p>
+<p>Os exemplos do documento estão disponíveis |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQCzhOKO_98JQ5VW_KyrRMwYAUMDMU_QPuxkryqM7Ede96o?e=H2d3jQ">AQUI</a>|.</p>
+<p><span id="refheading1051242082896917" name="refheading1051242082896917" class="odt-bookmark-anchor"></span></p>
+<h2 id="11-contexte">1.1. <span style="color: #4f81bd">Contexte</span></h2>
+<p>Este documento não se destina a principiantes, mas sim a utilizadores com uma sólida experiência em Java. Utiliza as seguintes fontes:</p>
 <ol>
-<li><a href="http://reactivex.io/documentation/observable.html"><u><span style="color: #0563c1">Documentação sobre [Programação Reativa]</span></u></a>;</li>
+<li><a href="http://reactivex.io/documentation/observable.html"><u><span style="color: #0563c1">Documentação [Reactive Programming]</span></u></a>;</li>
 </ol>
 <ol start="2">
-  <li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html"><u><span style="color: #0563c1">Funções lambda do Java 8</span></u></a>;
+  <li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html"><u><span style="color: #0563c1">As funções lambda do Java 8</span></u></a>;
   </li>
-  <li><a href="https://www.packtpub.com/application-development/learning-reactive-programming-java-8"><u><span style="color: #0563c1">Aprendendo Programação Reativa com Java 8</span></u></a><span style="color: #000000">;</span>
+  <li><a href="https://www.packtpub.com/application-development/learning-reactive-programming-java-8"><u><span style="color: #0563c1">«Learning Reactive Programming With Java 8</span></u></a><span style="color: #000000">»;</span>
   </li>
-  <li><a href="https://www.manning.com/books/java-8-in-action"><u><span style="color: #0563c1">Java 8 em Ação</span></u></a><span style="color: #000000">;</span>
+  <li><a href="https://www.manning.com/books/java-8-in-action"><u><span style="color: #0563c1">«Java 8 in Action»</span></u></a><span style="color: #000000">;</span>
   </li>
 </ol>
 
-<p>Ao contrário de outros documentos que escrevi, este baseia-se principalmente em exemplos e aborda a teoria apenas de forma sucinta.  No entanto, cada exemplo é acompanhado por uma explicação e existe uma progressão lógica ao longo de todo o documento.</p>
-<p>O ReactiveX é um conjunto de bibliotecas que facilita a programação assíncrona e o processamento dos dados resultantes:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000021C000000F7E2A189B6.png" width="270" height="123" style="display:inline-block; margin:4px;width:7.14cm;height:3.267cm;" class="odt-zoomable" data-zoom-src="images/100000000000021C000000F7E2A189B6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>Ao contrário de outros documentos que já escrevi, este documento baseia-se sobretudo em exemplos e aprofunda pouco a teoria. No entanto, cada exemplo é acompanhado por uma explicação e existe uma progressão lógica ao longo do documento.</p>
+<p>ReactiveX é um conjunto de bibliotecas que facilitam a programação assíncrona e a exploração dos dados assim obtidos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000021C000000F7E2A189B6.png" width="270" height="124" style="display:inline-block; margin:4px;width:7.14cm;height:3.27cm;" class="odt-zoomable" data-zoom-src="images/100000000000021C000000F7E2A189B6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000027000000089BF091E9D.png" width="312" height="69" style="display:inline-block; margin:4px;width:8.26cm;height:1.813cm;" class="odt-zoomable" data-zoom-src="images/100000000000027000000089BF091E9D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000027000000089BF091E9D.png" width="312" height="68" style="display:inline-block; margin:4px;width:8.26cm;height:1.81cm;" class="odt-zoomable" data-zoom-src="images/100000000000027000000089BF091E9D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000031C000001DF48E61AEE.png" width="398" height="240" style="display:inline-block; margin:4px;width:10.53cm;height:6.338cm;" class="odt-zoomable" data-zoom-src="images/100000000000031C000001DF48E61AEE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000031C000001DF48E61AEE.png" width="398" height="240" style="display:inline-block; margin:4px;width:10.53cm;height:6.339cm;" class="odt-zoomable" data-zoom-src="images/100000000000031C000001DF48E61AEE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>A biblioteca Rx foi implementada em várias linguagens:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000015A0000008A80EEFC76.png" width="242" height="97" style="display:inline-block; margin:4px;width:6.41cm;height:2.558cm;" class="odt-zoomable" data-zoom-src="images/100000000000015A0000008A80EEFC76.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015A0000008A80EEFC76.png" width="242" height="97" style="display:inline-block; margin:4px;width:6.41cm;height:2.559cm;" class="odt-zoomable" data-zoom-src="images/100000000000015A0000008A80EEFC76.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>Aqui, estamos a concentrar-nos nas seguintes bibliotecas:</p>
+<p>Aqui, estamos interessados nas seguintes bibliotecas:</p>
 <ul>
   <li>RxJava para o mundo Java;
   </li>
-  <li>RxAndroid, uma especialização da RxJava para o ambiente Android;
+  <li>RxAndroid, uma especialização de RxJava para o ambiente Android;
   </li>
-  <li>RxSwing, uma especialização da RxJava para o ambiente Swing;
+  <li>RxSwing, uma especialização de RxJava para o ambiente Swing;
   </li>
 </ul>
 
-<p>Os conceitos da programação reativa são complexos à primeira vista. É por isso que este documento não se destina principalmente a principiantes. No entanto, fiz um grande esforço para explicar o código utilizado, e um novato pode familiarizar-se com a programação reativa utilizando este documento.</p>
-<p><a id="refheading251519391218965"></a></p>
-<h2 id="12-ferramentas-utilizadas">1.2. <span style="color: #4f81bd">Ferramentas utilizadas</span></h2>
-<p><a id="refheading4233146869296"></a>Os exemplos seguintes foram testados no seguinte ambiente:</p>
+<p>Os conceitos da programação reativa são, à primeira vista, complexos. É por isso que este documento não se destina, a priori, a principiantes. No entanto, esforcei-me bastante para explicar os códigos utilizados e um principiante poderá familiarizar-se com a programação reativa através deste documento.</p>
+<p><span id="refheading251519391218965" name="refheading251519391218965" class="odt-bookmark-anchor"></span></p>
+<h2 id="12-as-ferramentas-utilizadas">1.2. <span style="color: #4f81bd">As ferramentas utilizadas</span></h2>
+<p><span id="refheading4233146869296" name="refheading4233146869296" class="odt-bookmark-anchor"></span>Os exemplos que se seguem foram testados com o seguinte ambiente de trabalho:</p>
 <ul>
-  <li>Máquina com Windows 10 Pro de 64 bits;
+  <li>computador com Windows 10 Pro de 64 bits;
   </li>
-  <li>JDK 1.8 (secção<a href="#refheading261305838046689"><u><span style="color: #0563c1"> 1</span></u></a>);
+  <li>JDK 1.8 (parágrafo<a href="#refheading261305838046689"><u><span style="color: #0563c1"> 1</span></u></a>);
   </li>
-  <li>IntelliJ IDEA Community Edition (Secção<a href="#refheading138132495672820"><u><span style="color: #0563c1"> 10.4</span></u></a>);
+  <li>Intellij IDEA Community Edition (parágrafo<a href="anexos.html#refheading138132495672820"><u><span style="color: #0563c1"> 10.4</span></u></a>);
   </li>
 </ul>
-<p><a id="refheading104078374082361"></a></p>
-<h2 id="13-codigo-de-exemplo">1.3. <span style="color: #4f81bd">Código de exemplo</span></h2>
-<p>O código para os exemplos a seguir pode ser encontrado |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQCzhOKO_98JQ5VW_KyrRMwYAUMDMU_QPuxkryqM7Ede96o?e=wUkdnT">AQUI</a>| na pasta [dvp/examples].</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000AF000000B5854A5F64.png" width="122" height="127" style="display:inline-block; margin:4px;width:3.24cm;height:3.351cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AF000000B5854A5F64.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000BF0000014AC81A02A3.png" width="134" height="231" style="display:inline-block; margin:4px;width:3.54cm;height:6.115cm;" class="odt-zoomable" data-zoom-src="images/10000000000000BF0000014AC81A02A3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
-<p>A pasta [dvp/examples] [2] é um projeto Gradle que contém a maioria dos exemplos deste documento. Pode ser aberta por qualquer IDE que suporte o gestor de projetos Gradle [<a href="http://gradle.org/"><u><span style="color: #0563c1">http://gradle.org/</span></u></a>]. O IntelliJ IDEA suporta-o nativamente. Para o Eclipse ou o NetBeans, é necessário um plugin. Com o IntelliJ IDEA Community Edition, pode proceder da seguinte forma:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000125000001434562954D.png" width="205" height="226" style="display:inline-block; margin:4px;width:5.42cm;height:5.974cm;" class="odt-zoomable" data-zoom-src="images/1000000000000125000001434562954D.png" /><img src="images/10000000000000B20000004310D3CA6F.png" width="125" height="47" style="display:inline-block; margin:4px;width:3.3cm;height:1.242cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B20000004310D3CA6F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000015700000237DF954743.png" width="240" height="397" style="display:inline-block; margin:4px;width:6.35cm;height:10.497cm;" class="odt-zoomable" data-zoom-src="images/100000000000015700000237DF954743.png" /></td></tr></table>
+<p><span id="refheading104078374082361" name="refheading104078374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="13-os-codigos-dos-exemplos">1.3. <span style="color: #4f81bd">Os códigos dos exemplos</span></h2>
+<p>Os códigos dos exemplos que se seguem podem ser encontrados |ICI| na pasta [dvp/exemples].</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000AF000000B5854A5F64.png" width="122" height="127" style="display:inline-block; margin:4px;width:3.24cm;height:3.35cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AF000000B5854A5F64.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000BF0000014AC81A02A3.png" width="134" height="231" style="display:inline-block; margin:4px;width:3.54cm;height:6.11cm;" class="odt-zoomable" data-zoom-src="images/10000000000000BF0000014AC81A02A3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>O projeto [examples] é configurado pelo seguinte ficheiro [build.gradle] [4]:</p>
+<p>A pasta [dvp/exemples] [2] é a de um projeto Gradle que contém a maioria dos exemplos deste documento. Pode ser aberta por qualquer IDE que suporte o gestor de projetos Gradle [http://gradle.org/]. O IntelliJ IDEA suporta-o nativamente. Para o Eclipse ou o NetBeans, é necessário um plugin. Com o IntelliJ IDEA Community Edition, pode-se proceder da seguinte forma:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000125000001434562954D.png" width="205" height="226" style="display:inline-block; margin:4px;width:5.42cm;height:5.98cm;" class="odt-zoomable" data-zoom-src="images/1000000000000125000001434562954D.png" /><img src="images/10000000000000B20000004310D3CA6F.png" width="125" height="47" style="display:inline-block; margin:4px;width:3.3cm;height:1.24cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B20000004310D3CA6F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015700000237DF954743.png" width="240" height="397" style="display:inline-block; margin:4px;width:6.35cm;height:10.5cm;" class="odt-zoomable" data-zoom-src="images/100000000000015700000237DF954743.png" /></td></tr></table>
+
+<p>O projeto [exemples] é configurado pelo seguinte ficheiro [build.gradle] [4]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">buildscript {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    repositories {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        mavenCentral()</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">apply <span style="color:#008000">plugin</span>: <span style="color:#008000">&#x27;java&#x27;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">jar {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    baseName = <span style="color:#008000">&#x27;exemples-01&#x27;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008000">    </span>version = <span style="color:#008000">&#x27;0.0.1-SNAPSHOT&#x27;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">repositories {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    mavenCentral()</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">dependencies {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    compile(<span style="color:#008000">&#x27;io.reactivex:rxswing:0.25.0&#x27;</span>)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    compile(<span style="color:#008000">&#x27;io.reactivex:rxjava:1.1.3&#x27;</span>)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    compile(<span style="color:#008000">&#x27;com.fasterxml.jackson.core:jackson-databind:2.7.3&#x27;</span>)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">task wrapper(<span style="color:#008000">type</span>: Wrapper) {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    gradleVersion = <span style="color:#008000">&#x27;2.9&#x27;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
 <ul>
-  <li>linhas 18–22: as dependências Gradle do projeto (bibliotecas a descarregar);
+  <li>linhas 18-22: as dependências Gradle do projeto (as bibliotecas a descarregar);
   </li>
-  <li>linha 19: a biblioteca necessária para o exemplo Swing discutido na secção<a href="#refheading51101774887325"><u><span style="color: #0563c1"> 2</span></u></a>;
+  <li>linha 19: a biblioteca necessária para o exemplo Swing analisado no parágrafo<a href="um-exemplo-de-introducao.html#refheading51101774887325"><u><span style="color: #0563c1"> 2</span></u></a>;
   </li>
   <li>linha 20: a biblioteca RxJava;
   </li>
-  <li>linha 21: uma biblioteca JSON;
+  <li>linha 21: uma biblioteca jSON;
   </li>
-  <li>linhas 9–12: as características do arquivo JAR produzido pela compilação do projeto;
+  <li>linhas 9-12: as características do arquivo Jar produzido pela compilação do projeto;
   </li>
 </ul>
 
-<p>Para descarregar as dependências necessárias para o projeto, siga estes passos [1-4]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002540000012AD35AA155.png" width="402" height="201" style="display:inline-block; margin:4px;width:10.64cm;height:5.32cm;" class="odt-zoomable" data-zoom-src="images/10000000000002540000012AD35AA155.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000011C0000009EB8205F79.png" width="199" height="111" style="display:inline-block; margin:4px;width:5.26cm;height:2.926cm;" class="odt-zoomable" data-zoom-src="images/100000000000011C0000009EB8205F79.png" /></td></tr></table>
+<p>Para descarregar as dependências necessárias ao projeto, proceda da seguinte forma [1-4]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002540000012AD35AA155.png" width="402" height="201" style="display:inline-block; margin:4px;width:10.64cm;height:5.318cm;" class="odt-zoomable" data-zoom-src="images/10000000000002540000012AD35AA155.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000011C0000009EB8205F79.png" width="199" height="111" style="display:inline-block; margin:4px;width:5.26cm;height:2.93cm;" class="odt-zoomable" data-zoom-src="images/100000000000011C0000009EB8205F79.png" /></td></tr></table>
 
 
 
